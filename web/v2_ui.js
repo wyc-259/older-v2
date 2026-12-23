@@ -29,16 +29,16 @@ async function openEmergencyModal(opener) {
     const info = await fetchPublicOverview();
     const contacts = info.emergency_contacts.map(c =>
       '<div class="sos-contact-item"><div><span class="tag-chip warn">' + html(c.period) + '</span>' +
-      '<strong>' + html(c.name) + '</strong><p class="muted" style="margin:4px 0 0;font-size:.86rem">' +
+      '<strong>' + html(c.name) + '</strong><p class="muted sos-note">' +
       html(c.note) + '</p></div><span class="sos-phone">' + html(c.phone) + '</span></div>'
     ).join('');
     const speakText = '遇到跌倒、胸痛、突发不适或紧急险情，请立即拨打120急救电话，切勿在普通预约中等待。长青社区24小时应急热线：' + info.official_hotline + '。夜间物业值班室：0591-8800-9119。';
     openV2Dialog('紧急求助与应急分流',
       '<div class="sos-warning-box"><strong>⚠️ 重要提醒：普通预约单不是急救通道！</strong>' +
-      '<p style="margin:6px 0 0">如发生跌倒、胸闷胸痛、意识不清、燃气泄漏或独居失联，请直接拨打下方紧急电话，确保本地人员立即响应。</p></div>' +
-      '<div style="margin-bottom:10px">' + elderSpeech.button(speakText, '语音播报应急电话') + '</div>' +
+      '<p class="mt-6">如发生跌倒、胸闷胸痛、意识不清、燃气泄漏或独居失联，请直接拨打下方紧急电话，确保本地人员立即响应。</p></div>' +
+      '<div class="mb-10">' + elderSpeech.button(speakText, '语音播报应急电话') + '</div>' +
       '<div class="sos-contact-list">' + contacts + '</div>' +
-      '<p class="muted" style="font-size:.86rem">服务站点：' + html(info.service_address) + ' · ' + html(info.service_hours) + '</p>',
+      '<p class="muted small-meta">服务站点：' + html(info.service_address) + ' · ' + html(info.service_hours) + '</p>',
       opener
     );
   } catch (err) {
@@ -60,7 +60,7 @@ async function openPublicGuideModal(opener) {
     openV2Dialog('社区服务公示与收费标准（免登录可查）',
       '<div class="transparency-card"><p><strong>' + html(info.community_name) + '</strong> · 官方唯一热线：<strong class="public-hotline">' +
       html(info.official_hotline) + '</strong></p><p>' + html(info.service_hours) + ' · ' + html(info.service_address) + '</p></div>' +
-      '<section><h3>防诈骗核验须知</h3><ul style="margin:6px 0 12px;padding-left:20px">' + tips + '</ul></section>' +
+      '<section><h3>防诈骗核验须知</h3><ul class="v2-list">' + tips + '</ul></section>' +
       '<section><h3>全部服务项目与补贴标准（共 ' + info.services.length + ' 项）</h3><div class="public-service-grid">' + items + '</div></section>',
       opener
     );
@@ -72,8 +72,8 @@ async function openPublicGuideModal(opener) {
 function openPublicVerifyModal(opener, presetCode = '') {
   const dialog = openV2Dialog('上门人员核验（免登录防骗查询）',
     '<p class="muted">开门前输入服务人员出示的 <strong>6 位一次性来访核验码</strong>，即可确认来访身份与预约项目。若临时改派换人，旧核验码立即作废。</p>' +
-    '<form id="public-verify-form" style="display:flex;gap:10px;align-items:end;flex-wrap:wrap">' +
-    '<label style="flex:1;min-width:200px">6 位来访核验码<input name="code" required maxlength="6" pattern="[0-9]{6}" inputmode="numeric" placeholder="例如：482916" value="' + html(presetCode) + '"></label>' +
+    '<form id="public-verify-form" class="verify-inline-form">' +
+    '<label class="verify-input-wrap">6 位来访核验码<input name="code" required maxlength="6" pattern="[0-9]{6}" inputmode="numeric" placeholder="例如：482916" value="' + html(presetCode) + '"></label>' +
     '<button class="primary" type="submit">立即核验</button></form>' +
     '<div id="public-verify-output"></div>',
     opener
@@ -87,14 +87,14 @@ function openPublicVerifyModal(opener, presetCode = '') {
       if (res.valid) {
         const readText = '核验通过。来访服务人员为' + res.worker_name + '，预约项目' + res.service_name + '，预约时间' + res.slot.replace('T', ' ') + '，当前状态' + res.status_label + '。';
         out.innerHTML = '<div class="verify-result valid"><strong>✅ 来访身份核验通过</strong>' +
-          '<p style="margin:6px 0">服务单号：<strong>' + html(res.order_code) + '</strong> · 服务项目：<strong>' + html(res.service_name) + '</strong></p>' +
-          '<p style="margin:6px 0">上门人员：<strong>' + html(res.worker_name) + (res.worker_gender ? '（' + html(res.worker_gender) + '）' : '') +
+          '<p class="my-6">服务单号：<strong>' + html(res.order_code) + '</strong> · 服务项目：<strong>' + html(res.service_name) + '</strong></p>' +
+          '<p class="my-6">上门人员：<strong>' + html(res.worker_name) + (res.worker_gender ? '（' + html(res.worker_gender) + '）' : '') +
           '</strong> · 预约时间：<strong>' + html(res.slot.replace('T', ' ')) + '</strong></p>' +
-          '<p style="margin:6px 0">当前状态：' + html(res.status_label) + ' · 服务片区：' + html(res.zone) + '</p>' +
-          '<p class="muted" style="font-size:.84rem">' + html(res.notice) + '</p>' +
-          '<div style="margin-top:8px">' + elderSpeech.button(readText, '语音播报核验结果') + '</div></div>';
+          '<p class="my-6">当前状态：' + html(res.status_label) + ' · 服务片区：' + html(res.zone) + '</p>' +
+          '<p class="muted small-meta">' + html(res.notice) + '</p>' +
+          '<div class="mt-8">' + elderSpeech.button(readText, '语音播报核验结果') + '</div></div>';
       } else {
-        out.innerHTML = '<div class="verify-result invalid"><strong>❌ 核验未通过</strong><p style="margin:6px 0 0">' + html(res.message) + '</p></div>';
+        out.innerHTML = '<div class="verify-result invalid"><strong>❌ 核验未通过</strong><p class="mt-6">' + html(res.message) + '</p></div>';
       }
     } catch (err) {
       out.innerHTML = '<div class="verify-result invalid">' + html(err.message) + '</div>';
@@ -147,8 +147,8 @@ function orderStepperHtml(o) {
 function visitCodeCardHtml(o) {
   if (!o.visit_code) return '';
   return '<div class="visit-code-box"><div><span class="tag-chip good">一次性来访核验码</span>' +
-    '<p style="margin:6px 0 0">上门人员：<strong>' + html(o.worker_name || '待确认') + '</strong> · 开门前请核对此 6 位码，改派换人后自动作废。</p></div>' +
-    '<div style="display:flex;align-items:center;gap:10px"><span class="visit-code-digits">' + html(o.visit_code) + '</span>' +
+    '<p class="mt-6">上门人员：<strong>' + html(o.worker_name || '待确认') + '</strong> · 开门前请核对此 6 位码，改派换人后自动作废。</p></div>' +
+    '<div class="visit-code-actions"><span class="visit-code-digits">' + html(o.visit_code) + '</span>' +
     '<button type="button" class="quiet" data-verify-code="' + html(o.visit_code) + '">模拟核验</button></div></div>';
 }
 
@@ -162,7 +162,7 @@ function transparencySectionHtml(o) {
     '</div>' +
     (o.scope_included ? '<p><strong>包含事项：</strong>' + html(o.scope_included) + '</p>' : '') +
     (o.scope_excluded ? '<p class="muted"><strong>服务边界（不含）：</strong>' + html(o.scope_excluded) + '</p>' : '') +
-    (o.reassignment_plan ? '<p style="color:#8b4815"><strong>替代/接续安排：</strong>' + html(o.reassignment_plan) + '</p>' : '') +
+    (o.reassignment_plan ? '<p class="warn-text"><strong>替代/接续安排：</strong>' + html(o.reassignment_plan) + '</p>' : '') +
     '</div>';
 }
 
@@ -170,7 +170,7 @@ function safetyAndToolsHtml(o) {
   let out = '';
   if (o.required_tools && (user.role === 'worker' || user.role === 'admin')) {
     out += '<section class="panel tools-panel"><h2>出发备货与工具清单</h2>' +
-      '<p style="margin:0"><strong>建议携带：</strong>' + html(o.required_tools) +
+      '<p class="m0"><strong>建议携带：</strong>' + html(o.required_tools) +
       (o.required_skill ? ' · <span class="tag-chip">所需技能：' + html(o.required_skill) + '</span>' : '') + '</p></section>';
   }
   if (o.visit_brief) {
@@ -184,7 +184,7 @@ function safetyAndToolsHtml(o) {
       ['上任护工交接摘要', b.handover_note],
     ];
     out += '<section class="panel safety-brief-panel"><h2>最小必要入户安全卡 & 交接摘要</h2>' +
-      '<p class="muted" style="font-size:.85rem;margin-bottom:10px">' +
+      '<p class="muted small-meta mb-10">' +
       (user.role === 'worker' ? '仅在当前派单/上门阶段向您展示，不含老人身份证号与私密备注，结单后自动隐藏。' : '用于保障服务人员安全入户并传承老人习惯，不暴露身份证等隐私。') +
       '</p><dl class="detail-data">' +
       rows.map(([k, v]) => '<div><dt>' + k + '</dt><dd>' + html(v || '暂未填写') + '</dd></div>').join('') +
@@ -200,10 +200,10 @@ function deliverablesSectionHtml(o) {
     o.deliverables.map(d => {
       const [label, cls] = statusMap[d.status] || ['待完成', ''];
       return '<li class="deliverable-item"><span><strong>' + html(d.title) + '</strong>' +
-        (d.note ? '<div class="muted" style="font-size:.84rem">' + html(d.note) + '</div>' : '') +
+        (d.note ? '<div class="muted small-meta">' + html(d.note) + '</div>' : '') +
         '</span><span class="tag-chip ' + cls + '">' + label + '</span></li>';
     }).join('') + '</ul>' +
-    (o.pending_items ? '<p style="margin-top:10px;color:#8b4815"><strong>遗留待办事项：</strong>' + html(o.pending_items) + '</p>' : '') +
+    (o.pending_items ? '<p class="warn-text mt-10"><strong>遗留待办事项：</strong>' + html(o.pending_items) + '</p>' : '') +
     '</section>';
 }
 
@@ -214,7 +214,7 @@ function smartDispatchFieldHtml(o) {
       catalog.workers.filter(w => w.id !== o.worker_id).map(w => option(w.id, w.name)).join('') + '</select></label>';
   }
   const filtered = candidates.filter(c => !c.is_current);
-  return '<div class="span"><p style="font-weight:700;margin-bottom:6px">智能派单推荐（按技能匹配、老人偏好、熟人优先与跨片区路程缓冲自动排序）</p>' +
+  return '<div class="span"><p class="section-subtitle">智能派单推荐（按技能匹配、老人偏好、熟人优先与跨片区路程缓冲自动排序）</p>' +
     '<div class="dispatch-list">' + filtered.map((c, idx) => {
       const tags = [
         c.skill_match ? '<span class="tag-chip good">✓ 技能匹配</span>' : '<span class="tag-chip danger">✕ 缺技能：' + html(c.required_skill) + '</span>',
@@ -227,7 +227,7 @@ function smartDispatchFieldHtml(o) {
         (idx === 0 && !c.same_slot_conflict ? ' checked' : '') + (c.same_slot_conflict ? ' disabled' : '') + '>' +
         '<div><strong>' + html(c.name) + (c.gender ? '（' + html(c.gender) + '）' : '') + '</strong>' +
         '<div class="badge-row">' + tags + '</div>' +
-        (c.certificate_info ? '<div class="muted" style="font-size:.82rem">资质：' + html(c.certificate_info) + '</div>' : '') +
+        (c.certificate_info ? '<div class="muted small-meta">资质：' + html(c.certificate_info) + '</div>' : '') +
         warns + '</div></label>';
     }).join('') + '</div>' +
     '<label class="checkbox-inline"><input type="checkbox" name="force_override" value="1"> 技能不符时由管理员特批派单（需在下方说明原因）</label></div>';
@@ -243,7 +243,7 @@ async function elderConsentsView() {
   const brief = data.visit_brief || {};
   const consentsHtml = data.consents.length ? data.consents.map(c =>
     '<article class="v2-card"><div class="v2-card-head"><div><h3>' + html(c.name) + '（' + html(c.relationship) + '）</h3>' +
-    '<p class="muted" style="margin:3px 0 0">账号：' + html(c.username) + (c.phone ? ' · 电话：' + html(c.phone) : '') + '</p></div>' +
+    '<p class="muted mt-3">账号：' + html(c.username) + (c.phone ? ' · 电话：' + html(c.phone) : '') + '</p></div>' +
     '<span class="tag-chip ' + (c.consent_status === 'active' ? 'good' : c.consent_status === 'pending_elder' ? 'warn' : 'danger') + '">' +
     html(c.consent_label) + '</span></div>' +
     '<form class="consent-form" data-family-id="' + c.user_id + '">' +
@@ -297,15 +297,15 @@ async function complaintsView(presetOrderId = '') {
 
   const listHtml = data.complaints.length ? '<div class="card-grid-2">' + data.complaints.map(c =>
     '<article class="v2-card"><div class="v2-card-head"><div><h3>#' + c.id + ' · ' + html(c.category) + '</h3>' +
-    '<p class="muted" style="margin:3px 0 0">反映人：' + html(c.reporter_name) +
+    '<p class="muted mt-3">反映人：' + html(c.reporter_name) +
     (c.order_id ? ' · 关联 ' + code(c.order_id) + (c.service_name ? '（' + html(c.service_name) + '）' : '') : '') + '</p></div>' +
     '<span class="tag-chip ' + (c.status === 'resolved' ? 'good' : c.status === 'investigating' ? 'info' : 'warn') + '">' + html(c.status_label) + '</span></div>' +
-    '<p style="margin:0;white-space:pre-wrap">' + html(c.content) + '</p>' +
-    '<p class="muted" style="font-size:.84rem;margin:0">承诺办结期限：' + html(c.deadline_at || '2个工作日内') +
+    '<p class="m0 pre-wrap">' + html(c.content) + '</p>' +
+    '<p class="muted small-meta m0">承诺办结期限：' + html(c.deadline_at || '2个工作日内') +
     (c.handler_name ? ' · 独立承办人：' + html(c.handler_name) : '') + '</p>' +
-    (c.resolution_note ? '<div class="transparency-card" style="margin:0"><strong>处理结果：</strong>' + html(c.resolution_note) + '</div>' : '') +
-    (isAdmin ? '<details><summary style="cursor:pointer;color:var(--accent);font-weight:700">登记独立核查与处理结果</summary>' +
-      '<form class="complaint-handle-form" data-cid="' + c.id + '" style="display:grid;gap:8px;margin-top:8px">' +
+    (c.resolution_note ? '<div class="transparency-card m0"><strong>处理结果：</strong>' + html(c.resolution_note) + '</div>' : '') +
+    (isAdmin ? '<details><summary class="details-summary">登记独立核查与处理结果</summary>' +
+      '<form class="complaint-handle-form" data-cid="' + c.id + '">' +
       '<label>处置状态<select name="status">' + Object.entries(catalog.complaint_status).map(([k, v]) =>
         '<option value="' + k + '"' + (k === c.status ? ' selected' : '') + '>' + v + '</option>').join('') + '</select></label>' +
       '<label>指定独立处理人（须与被投诉人员分离）<input name="handler_name" maxlength="40" value="' + html(c.handler_name || user.name) + '"></label>' +
@@ -332,10 +332,10 @@ async function proxyBookingView() {
   const elderOpts = data.elders.map(e => option(e.id, (e.full_name || e.name) + '（' + e.zone + (e.has_account ? '' : ' · 无账号') + '）')).join('');
   const verifyHtml = data.pending_verifications.length ? '<div class="card-grid-2">' + data.pending_verifications.map(v =>
     '<article class="v2-card"><div class="v2-card-head"><div><h3>' + html(v.family_name) + ' → ' + html(v.elder_name) + '</h3>' +
-    '<p class="muted" style="margin:3px 0 0">关系：' + html(v.relationship) + ' · 老人尚未开通账号</p></div>' +
+    '<p class="muted mt-3">关系：' + html(v.relationship) + ' · 老人尚未开通账号</p></div>' +
     '<span class="tag-chip warn">待社区核验</span></div>' +
     '<div class="form-actions"><button type="button" class="primary" data-ui="verify-consent" data-family-id="' + v.family_user_id + '" data-elder-id="' + v.elder_id + '">电话/入户已核实，确认生效</button></div></article>'
-  ).join('') + '</div>' : '<p class="muted" style="margin:0">当前没有待核验的无账号老人家属关联。</p>';
+  ).join('') + '</div>' : '<p class="muted m0">当前没有待核验的无账号老人家属关联。</p>';
 
   workspaceFrame('proxy', '电话 / 窗口代录与线下核验',
     '将电话热线、社区窗口和入户走访收集到的需求录回统一排班队列，与线上申请同等受理并自动查重。',
@@ -366,7 +366,7 @@ async function proxyBookingView() {
       const slot = form.elements.date.value + 'T' + form.elements.hour.value;
       const res = await api('orders/check-duplicate?elder_id=' + form.elements.elder_id.value + '&slot=' + encodeURIComponent(slot));
       if (res.matches.length) {
-        dupBox.innerHTML = '<div class="duplicate-alert"><strong>⚠️ 跨渠道查重提醒：该老人当日已有 ' + res.matches.length + ' 条有效记录</strong><ul style="margin:6px 0 0;padding-left:18px">' +
+        dupBox.innerHTML = '<div class="duplicate-alert"><strong>⚠️ 跨渠道查重提醒：该老人当日已有 ' + res.matches.length + ' 条有效记录</strong><ul class="v2-list-tight">' +
           res.matches.map(m => '<li>' + html(m.code) + ' · ' + html(m.service_name) + ' · ' + html(m.slot.replace('T', ' ')) +
             '（' + html(m.source_channel) + ' / ' + html(m.status_label) + '）' + (m.exact_conflict ? ' <strong>[同时段冲突]</strong>' : '') + '</li>').join('') +
           '</ul></div>';
@@ -399,10 +399,10 @@ async function recurringPlansView() {
     const daysText = p.weekdays.split(',').map(d => dayNames[Number(d)] || d).join('、');
     const stLabel = p.status === 'active' ? '生效中' : p.status === 'paused' ? '已暂停' : '已结束';
     return '<article class="v2-card"><div class="v2-card-head"><div><h3>' + html(p.service_name) + ' · ' + html(p.elder_name) + '</h3>' +
-      '<p class="muted" style="margin:3px 0 0">每' + html(daysText) + ' ' + html(p.hour) + ' · ' + html(p.start_date) + ' 至 ' + html(p.end_date) + '</p></div>' +
+      '<p class="muted mt-3">每' + html(daysText) + ' ' + html(p.hour) + ' · ' + html(p.start_date) + ' 至 ' + html(p.end_date) + '</p></div>' +
       '<span class="tag-chip ' + (p.status === 'active' ? 'good' : 'warn') + '">' + stLabel + '</span></div>' +
-      (p.note ? '<p style="margin:0">' + html(p.note) + '</p>' : '') +
-      '<p class="muted" style="margin:0;font-size:.85rem">已生成有效工单：' + p.generated_count + ' 条 · 创建人：' + html(p.creator_name) + '</p>' +
+      (p.note ? '<p class="m0">' + html(p.note) + '</p>' : '') +
+      '<p class="muted small-meta m0">已生成有效工单：' + p.generated_count + ' 条 · 创建人：' + html(p.creator_name) + '</p>' +
       '<div class="form-actions">' +
       (p.status === 'active' ? '<button type="button" class="primary" data-ui="generate-plan" data-plan-id="' + p.id + '">生成未来14天工单</button>' +
         '<button type="button" class="quiet" data-ui="toggle-plan" data-plan-id="' + p.id + '" data-next-status="paused">暂停计划</button>' : '') +
@@ -422,7 +422,7 @@ async function recurringPlansView() {
     '<label>固定上门时间<select name="hour">' + hours.map(h => option(h, h)).join('') + '</select></label>' +
     '<label>开始日期<input name="start_date" type="date" required value="' + todayStr + '"></label>' +
     '<label>结束日期<input name="end_date" type="date" required value="' + nextMonthStr + '"></label>' +
-    '<div class="span"><span style="font-weight:650;display:block;margin-bottom:6px">每周服务日（可多选）</span><div class="weekday-picker">' +
+    '<div class="span"><span class="field-group-label">每周服务日（可多选）</span><div class="weekday-picker">' +
     [1, 2, 3, 4, 5, 6, 7].map(d => '<label><input type="checkbox" name="weekdays" value="' + d + '"' + (d === 1 || d === 4 ? ' checked' : '') + '>' + dayNames[d] + '</label>').join('') +
     '</div></div>' +
     '<label class="span">固定说明备注<textarea name="note" rows="2" maxlength="180" placeholder="例如：少油少盐，送到门口敲两下门"></textarea></label>' +

@@ -195,7 +195,7 @@ async function dashboard() {
       extraBanner = visitCodeCardHtml(nextCodeOrder);
     }
     if (data.pending_consents > 0) {
-      extraBanner += '<div class="duplicate-alert" style="margin-bottom:14px">您有 <strong>' + data.pending_consents +
+      extraBanner += '<div class="duplicate-alert mb-14">您有 <strong>' + data.pending_consents +
         '</strong> 条家属代办关联申请等待本人确认。<button type="button" class="text-button" data-ui="consents-view">立即前往确认</button></div>';
     }
   } else {

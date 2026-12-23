@@ -169,7 +169,7 @@ function elderEditor(opener, elder = {}) {
       profileField('子女所在地', 'children_location', elder.children_location, 120, 'text', 'off') +
       '<label class="span">身体状况<textarea name="health_status" rows="2" maxlength="500">' + html(elder.health_status) + '</textarea></label>' +
       '<label class="span">其他私密备注（护工不可见）<textarea name="notes" rows="2" maxlength="500">' + html(elder.notes) + '</textarea></label>' +
-      '<div class="span"><h3 style="margin:8px 0 4px">最小必要入户安全卡（仅接单护工上门期间可见）</h3></div>' +
+      '<div class="span"><h3 class="sub-heading">最小必要入户安全卡（仅接单护工上门期间可见）</h3></div>' +
       profileField('门禁与门铃说明', 'access_info', brief.access_info, 240, 'text', 'off') +
       profileField('行动能力说明', 'mobility_level', brief.mobility_level, 160, 'text', 'off') +
       profileField('沟通与听觉偏好', 'communication_pref', brief.communication_pref, 160, 'text', 'off') +
@@ -291,7 +291,7 @@ async function eldersView(focusId) {
       '<span class="elder-card-link">查看详情' + lineIcon('<path d="m9 6 6 6-6 6"/>') + '</span></button>';
   }).join('');
   profileFrame('elders', '<div class="elder-list-heading"><h2>家人档案与代办授权</h2>' +
-    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="quiet" id="link-elder" aria-haspopup="dialog">关联已有老人账号</button>' +
+    '<div class="flex-wrap-8"><button type="button" class="quiet" id="link-elder" aria-haspopup="dialog">关联已有老人账号</button>' +
     '<button type="button" class="primary" id="add-elder" aria-haspopup="dialog">新增未开通账号的老人</button></div></div>' +
     (cards ? '<div class="elder-grid">' + cards + '</div>' : emptyElderList));
   const add = app.querySelector('#add-elder');

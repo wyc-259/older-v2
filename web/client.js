@@ -141,7 +141,7 @@ function formCreate(elders, selectedService) {
   const hours = Array.from({ length: 10 }, (_, i) => String(i + 8).padStart(2, '0') + ':00');
   const elderPicker = user.role === 'elder'
     ? '<input type="hidden" name="elder_id" value="' + html(user.elder_id || elders[0]?.id || '') + '">' +
-      '<div class="span transparency-card" style="margin:0"><strong>服务对象：</strong>' + html(user.name) +
+      '<div class="span transparency-card m0"><strong>服务对象：</strong>' + html(user.name) +
       '（本人） · ' + html(user.address || '') + '</div>'
     : '<label>服务对象<select name="elder_id" required>' + elders.map(elder =>
         option(elder.id, (elder.full_name || elder.name) + (elder.consent_status === 'pending_verify' ? '（待社区核验）' : ''))
@@ -384,7 +384,7 @@ async function list(mode = orderMode) {
       html(residentRecords ? (o.elder_full_name || o.elder_name) : o.elder_name) +
       '</td><td>' + (residentRecords ? recordSlot(o.slot) : localSlot(o.slot)) + '</td><td>' + statusPill(o.status) +
       '</td><td>' + html(o.worker_name || '待安排') +
-      (o.visit_code ? '<div class="muted" style="font-size:.82rem">核验码：<strong>' + html(o.visit_code) + '</strong></div>' : '') +
+      (o.visit_code ? '<div class="muted small-meta">核验码：<strong>' + html(o.visit_code) + '</strong></div>' : '') +
       '</td><td><div class="order-row-actions">' + orderLink(o, mode) +
       (!records && !isResidentRole(user.role) && serviceChatAvailable(o) ? chatLink(o) : '') + '</div></td></tr>').join('') :
       '<tr><td colspan="6" class="muted">当前没有符合条件的服务单。</td></tr>') + '</tbody></table></div>';
@@ -509,7 +509,7 @@ function actionForm() {
       : current.outcome === 'partial' ? '本次登记为部分完成，确认后可一键发起续办单处理遗留事项。' : '请在核对逐项交付清单后确认完成。')
     : '';
   const deliverablesEditor = visit && current.deliverables?.length
-    ? '<div class="span"><p style="font-weight:700;margin-bottom:6px">逐项交付勾选</p><div style="display:grid;gap:8px">' +
+    ? '<div class="span"><p class="section-subtitle">逐项交付勾选</p><div class="stack-8">' +
       current.deliverables.map(d => '<div class="deliverable-editor-row" data-deliv-id="' + d.id + '">' +
         '<span>' + html(d.title) + '</span>' +
         '<select data-deliv-status><option value="done" selected>已完成</option><option value="incomplete">未完成</option><option value="pending">待确认</option></select>' +
@@ -735,7 +735,7 @@ document.addEventListener('click', async event => {
           (res.skipped.length ? '，跳过已存在 ' + res.skipped.length + ' 条' : '') +
           (res.conflicts.length ? '，发现 ' + res.conflicts.length + ' 处冲突断档' : '') + '。';
         if (box) {
-          box.innerHTML = '<div class="transparency-card" style="margin:6px 0 0"><strong>' + html(msg) + '</strong>' +
+          box.innerHTML = '<div class="transparency-card mt-6"><strong>' + html(msg) + '</strong>' +
             (res.conflicts.length ? '<ul class="dispatch-warnings">' + res.conflicts.map(c => '<li>' + html(c.slot.replace('T', ' ')) + '：' + html(c.reason) + '</li>').join('') + '</ul>' : '') +
             '</div>';
         }

@@ -156,7 +156,7 @@ const orderChat = (() => {
         messageTime(date,today)+'</time><div class="chat-entry-message">'+
         '<span class="chat-avatar" role="img" aria-label="'+(message.mine?'我':'对方')+'">'+
         escape(Array.from(message.sender_name)[0] || '人')+'</span>'+
-        '<div class="chat-bubble"><div class="muted" style="font-size:.76rem;margin-bottom:3px">'+
+        '<div class="chat-bubble"><div class="muted chat-sender-meta">'+
         escape(message.sender_name)+roleTag+'</div><p class="chat-message-body"></p></div></div>';
       const body=row.querySelector('p');
       body.textContent=message.body;
