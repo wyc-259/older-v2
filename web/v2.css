@@ -500,8 +500,14 @@ html[data-care-mode="on"] .summary-grid {
 /* CSP-safe utility classes & layout polish */
 .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .fields > label, .fields > div, .fields > fieldset { min-width: 0; }
-.fields select { max-width: 100%; min-width: 0; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
-.account-name { max-width: min(32vw, 20rem); }
+select { display: inline-block; height: 40px; line-height: 1.25; max-width: 100%; min-width: 0; }
+html[data-care-mode="on"] select { height: 48px; }
+.fields select { text-overflow: ellipsis; white-space: nowrap; }
+.account-name { max-width: min(36vw, 22rem); }
+@media (min-width: 761px) {
+  #account { flex-shrink: 0; }
+  .account-name { max-width: none; overflow: visible; flex-shrink: 0; }
+}
 .m0 { margin: 0; }
 .mt-3 { margin: 3px 0 0; }
 .mt-6 { margin: 6px 0 0; }
