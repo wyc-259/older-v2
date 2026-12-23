@@ -151,11 +151,13 @@ const orderChat = (() => {
       const date = messageDate(sentAt);
       row.dataset.sentAt = sentAt.getTime();
       row.dataset.day = date.dayStart;
+      const roleTag = message.sender_role_label ? '<span class="chat-role-tag">'+escape(message.sender_role_label)+'</span>' : '';
       row.innerHTML = '<time class="chat-message-time" datetime="'+escape(message.created_at)+'">'+
         messageTime(date,today)+'</time><div class="chat-entry-message">'+
         '<span class="chat-avatar" role="img" aria-label="'+(message.mine?'我':'对方')+'">'+
         escape(Array.from(message.sender_name)[0] || '人')+'</span>'+
-        '<div class="chat-bubble"><p class="chat-message-body"></p></div></div>';
+        '<div class="chat-bubble"><div class="muted" style="font-size:.76rem;margin-bottom:3px">'+
+        escape(message.sender_name)+roleTag+'</div><p class="chat-message-body"></p></div></div>';
       const body=row.querySelector('p');
       body.textContent=message.body;
       body.hidden=!message.body;
