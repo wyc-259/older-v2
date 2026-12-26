@@ -1152,6 +1152,8 @@ class Handler(BaseHTTPRequestHandler):
                 '/profile.js': ('profile.js', 'text/javascript'),
                 '/v2_ui.js': ('v2_ui.js', 'text/javascript'),
                 '/home-care.jpg': ('home-care.jpg', 'image/jpeg'),
+                '/demo-data.js': ('demo-data.js', 'text/javascript'),
+                '/demo.js': ('demo.js', 'text/javascript'),
             }
             if method == 'GET' and path in assets:
                 file, mime = assets[path]

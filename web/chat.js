@@ -168,7 +168,7 @@ const orderChat = (() => {
         opener.setAttribute('aria-label','放大聊天图片');
         opener.setAttribute('aria-haspopup','dialog');
         const picture=document.createElement('img');
-        picture.src='/api/'+url(state)+'/image/'+message.id;
+        picture.src=window.olderDemoImage?window.olderDemoImage(base,message.id):'/api/'+url(state)+'/image/'+message.id;
         picture.alt='聊天图片';
         picture.width=message.image.width;
         picture.height=message.image.height;
